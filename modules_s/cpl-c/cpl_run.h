@@ -51,7 +51,7 @@ struct cpl_interpreter {
 	str *from;
 	str *subject;
 	str *organization;
-	str *user_angent;
+	str *user_agent;
 	str *accepted_langs;
 	str *priority;
 };

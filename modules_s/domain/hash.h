@@ -32,6 +32,7 @@
 #define _HASH_H
 
 #include <stdio.h>
+#include "domain_mod.h"
 
 extern int hash_table_install (struct domain_list **hash_table, char *domain);
 int hash_table_lookup (str *domain);

@@ -38,7 +38,8 @@
 
 typedef enum doctype {
 	DOC_XPIDF = 0,
-	DOC_LPIDF
+	DOC_LPIDF,
+	DOC_PIDF
 } doctype_t;
 
 

@@ -31,155 +31,38 @@
  *  2002-12-16  created by andrei
  *  2003-02-20  s/gen_lock_t/gen_lock_t/ to avoid a type conflict 
  *               on solaris  (andrei)
+ *  2003-03-05  lock set support added for FAST_LOCK & SYSV (andrei)
+ *  2003-03-06  splited in two: lock_ops.h & lock_alloc.h, to avoid
+ *               shm_mem.h<->locking.h interdependency (andrei)
  *
-Implements:
+Implements (in lock_ops.h & lock_alloc.h):
 
-	gen_lock_t* lock_alloc();               - allocates a lock in shared mem.
-	gen_lock_t* lock_init(gen_lock_t* lock);    - inits the lock
-	void    lock_destroy(gen_lock_t* lock); - removes the lock (e.g sysv rmid)
-	void    lock_dealloc(gen_lock_t* lock); - deallocates the lock's shared m.
-	void    lock_get(gen_lock_t* lock);     - lock (mutex down)
-	void    lock_release(gen_lock_t* lock); - unlock (mutex up)
+	simple locks:
+	-------------
+	gen_lock_t* lock_alloc();                - allocates a lock in shared mem.
+	gen_lock_t* lock_init(gen_lock_t* lock); - inits the lock
+	void    lock_destroy(gen_lock_t* lock);  - removes the lock (e.g sysv rmid)
+	void    lock_dealloc(gen_lock_t* lock);  - deallocates the lock's shared m.
+	void    lock_get(gen_lock_t* lock);      - lock (mutex down)
+	void    lock_release(gen_lock_t* lock);  - unlock (mutex up)
+	
+	lock sets: [implemented only for FL & SYSV so far]
+	----------
+	lock_set_t* lock_set_alloc(no)               - allocs a lock set in shm.
+	lock_set_t* lock_set_init(lock_set_t* set);  - inits the lock set
+	void lock_set_destroy(lock_set_t* s);        - removes the lock set
+	void lock_set_dealloc(lock_set_t* s);        - deallocs the lock set shm.
+	void lock_set_get(lock_set_t* s, int i);     - locks sem i from the set
+	void lock_set_release(lock_set_t* s, int i)  - unlocks sem i from the set
+
+WARNING: signals are not treated! (some locks are "awakened" by the signals)
 */
 
 #ifndef _locking_h
 #define _locking_h
 
-
-#ifdef FAST_LOCK
-#include "fastlock.h"
-
-typedef fl_lock_t gen_lock_t;
-
-#define lock_alloc() shm_malloc(sizeof(gen_lock_t))
-#define lock_destroy(lock) /* do nothing */ 
-#define lock_dealloc(lock) shm_free(lock)
-
-inline static gen_lock_t* lock_init(gen_lock_t* lock)
-{
-	init_lock(*lock);
-	return lock;
-}
-
-#define lock_get(lock) get_lock(lock)
-#define lock_release(lock) release_lock(lock)
-
-
-
-#elif defined USE_PTHREAD_MUTEX
-#include <pthread.h>
-
-typedef pthread_mutex_t gen_lock_t;
-
-#define lock_alloc() shm_malloc(sizeof(gen_lock_t))
-#define lock_destroy(lock) /* do nothing */ 
-#define lock_dealloc(lock) shm_free(lock)
-
-inline static gen_lock_t* lock_init(gen_lock_t* lock)
-{
-	if (pthread_mutex_init(lock, 0)==0) return lock;
-	else return 0;
-}
-
-#define lock_get(lock) pthread_mutex_lock(lock)
-#define lock_release(lock) pthread_mutex_unlock(lock)
-
-
-
-#elif defined USE_POSIX_SEM
-#include <semaphore.h>
-
-typedef sem_t gen_lock_t;
-
-#define lock_alloc() shm_malloc(sizeof(gen_lock_t))
-#define lock_destroy(lock) /* do nothing */ 
-#define lock_dealloc(lock) shm_free(lock)
-
-inline static gen_lock_t* lock_init(gen_lock_t* lock)
-{
-	if (sem_init(lock, 1, 1)<0) return 0;
-	return lock;
-}
-
-#define lock_get(lock) sem_wait(lock)
-#define lock_release(lock) sem_post(lock)
-
-
-#elif defined USE_SYSV_SEM
-#include <sys/ipc.h>
-#include <sys/sem.h>
-
-#if ((defined(HAVE_UNION_SEMUN) || defined(__GNU_LIBRARY__) )&& !defined(_SEM_SEMUN_UNDEFINED)) 
-	
-	/* union semun is defined by including sem.h */
-#else
-	/* according to X/OPEN we have to define it ourselves */
-	union semun {
-		int val;                      /* value for SETVAL */
-		struct semid_ds *buf;         /* buffer for IPC_STAT, IPC_SET */
-		unsigned short int *array;    /* array for GETALL, SETALL */
-		struct seminfo *__buf;        /* buffer for IPC_INFO */
-	};
-#endif
-
-typedef int gen_lock_t;
-
-#define lock_alloc() shm_malloc(sizeof(gen_lock_t))
-#define lock_dealloc(lock) shm_free(lock)
-
-
-inline static gen_lock_t* lock_init(gen_lock_t* lock)
-{
-	union semun su;
-	
-	*lock=semget(IPC_PRIVATE, 1, 0700);
-	if (*lock==-1) return 0;
-	su.val=1;
-	if (semctl(*lock, 0, SETVAL, su)==-1){
-		/* init error*/
-		return 0;
-	}
-	return lock;
-}
-
-inline static void lock_destroy(gen_lock_t* lock)
-{
-	semctl(*lock, 0, IPC_RMID, (union semun)(int)0);
-}
-
-#define lock_dealloc(lock) shm_free(lock)
-
-inline static void lock_get(gen_lock_t* lock)
-{
-	struct sembuf sop;
-
-	sop.sem_num=0;
-	sop.sem_op=-1; /* down */
-	sop.sem_flg=0; /*SEM_UNDO*/
-	semop(*lock, &sop, 1);
-}
-
-inline static void lock_release(gen_lock_t* lock)
-{
-	struct sembuf sop;
-	
-	sop.sem_num=0;
-	sop.sem_op=1; /* up */
-	sop.sem_flg=0; /* SEM_UNDO*/
-	semop(*lock, &sop, 1);
-}
-
-#else
-#error "no locking method selected"
-#endif
-
-
-/*shm_{malloc, free}*/
-#include "mem/mem.h"
-#ifdef SHM_MEM
-#include "mem/shm_mem.h"
-#else
-#error "locking requires shared memroy support"
-#endif
+/* the order is important */
+#include "lock_ops.h"
+#include "lock_alloc.h" 
 
 #endif

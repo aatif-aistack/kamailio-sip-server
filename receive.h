@@ -32,7 +32,7 @@
 
 #include "ip_addr.h"
 
-int receive_msg(char* buf, unsigned int len, union sockaddr_union *src_su);
+int receive_msg(char* buf, unsigned int len, struct receive_info *ri);
 
 
 #endif

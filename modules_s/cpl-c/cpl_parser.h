@@ -28,7 +28,9 @@
 #ifndef _CPL_PARSER_H
 #define _CPL_PARSER_H
 
-char* encryptXML(char* xml, int xml_len, char* DTD_filename, int *bin_len);
+#include "../../str.h"
+
+int encodeXML(str *xml, char* DTD_filename, str *bin);
 
 
 #endif

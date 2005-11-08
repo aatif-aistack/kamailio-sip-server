@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!DOCTYPE book PUBLIC '-//OASIS//DTD DocBook XML V4.2//EN'
-'file:///usr/share/xml/docbook/schema/dtd/4.2/docbookx.dtd'>
-
-<!--<!DOCTYPE article PUBLIC '-//OASIS//DTD DocBook XML V4.2//EN'
-'http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd'>-->
+'http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd'[
+	<!ENTITY % local.common.attrib "xml:base  CDATA  #IMPLIED">
+]>
 
 <book lang="en">
 <bookinfo>
-	<title>Common Data Structures</title>
+	<title>Common Data Structures (libcds)</title>
 	<author><firstname>Václav</firstname><surname>Kubart</surname></author>
 	<abstract><para>Description of CDS (Common Data Structures) library.
 	</para></abstract>
@@ -35,11 +34,20 @@ is able to use some internal SER's data types like strings.
 </para>
 </section>
 
+<section id="libcds.dependencies"><title>Dependencies</title>
+<para>This library depends only on standard C libraries and needs no other
+external libraries.</para>
+</section>
+
 </preface>
 
-<!--<part><title>Functions and data types</title>-->
+<part><title>Reference</title>
+<include xmlns="http://www.w3.org/2001/XInclude" href="memory.xml"/>
 <include xmlns="http://www.w3.org/2001/XInclude" href="sstr.xml"/>
 <include xmlns="http://www.w3.org/2001/XInclude" href="dstring.xml"/>
 <include xmlns="http://www.w3.org/2001/XInclude" href="serialization.xml"/>
-<!--</part>-->
+<include xmlns="http://www.w3.org/2001/XInclude" href="sync.xml"/>
+<include xmlns="http://www.w3.org/2001/XInclude" href="msg_queue.xml"/>
+</part>
+
 </book>

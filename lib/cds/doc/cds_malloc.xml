@@ -20,8 +20,8 @@
 </funcsynopsisinfo>
 
 <funcprototype> <!-- function prototype -->
-  <funcdef>int <function>cds_malloc</function></funcdef>
-  <paramdef>int <parameter>size</parameter></paramdef>
+  <funcdef>void *<function>cds_malloc</function></funcdef>
+  <paramdef>unsigned int <parameter>size</parameter></paramdef>
 </funcprototype>
 
 </funcsynopsis></refsynopsisdiv>

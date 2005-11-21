@@ -33,12 +33,23 @@
 
 #include "../../parser/msg_parser.h"
 #include "../../items.h"
+#include "../../usr_avp.h"
+
 
 typedef struct _group_check
 {
 	int id;
 	xl_spec_t sp;
 } group_check_t, *group_check_p;
+
+
+/*
+ * extracts username and domain from MSG
+ */
+int get_username_domain(struct sip_msg *msg, group_check_p gcp,
+	str *username, str *domain);
+
+
 /*
  * Check if username in specified header field is in a table
  */
@@ -48,6 +59,6 @@ int is_user_in(struct sip_msg* _msg, char* _hf, char* _grp);
 int group_db_init(char* db_url);
 int group_db_bind(char* db_url);
 void group_db_close();
-int group_db_ver(char* db_url, str* name);
+int group_db_ver(str* name);
 
 #endif /* GROUP_H */

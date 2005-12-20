@@ -34,6 +34,26 @@
 #define LCR_MOD_H
 
 #include <stdio.h>
+#include "../../parser/msg_parser.h"
+
+#define MAX_NO_OF_GWS 32
+
+/*
+ * Type definitions
+ */
+
+typedef enum sip_protos uri_transport;
+
+struct gw_info {
+    unsigned int ip_addr;
+    unsigned int port;
+    uri_type scheme;
+    uri_transport transport;
+    unsigned int prefix_len;
+    char prefix[16];
+};
+
+extern struct gw_info **gws;	/* Pointer to current gw table pointer */
 
 void print_gws (FILE *reply_file);
 int reload_gws (void);

@@ -41,5 +41,6 @@ extern int tls_conn_timeout;
 extern int tls_log;
 extern int tls_session_cache;
 extern str tls_session_id;
+extern char* tls_config;
 
 #endif /* _TLS_MOD_H */

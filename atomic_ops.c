@@ -33,28 +33,31 @@
  *  2006-03-08  created by andrei
  */
 
+#include "atomic_ops_init.h"
 #include "atomic_ops.h"
 
-#ifdef ATOMIC_USE_LOCK
+#ifdef ATOMIC_OPS_USE_LOCK
+
+#include "locking.h"
+
 gen_lock_t* _atomic_lock;
 #endif
 
 
 /* returns 0 on success, -1 on error */
-int atomic_ops_init()
+int init_atomic_ops()
 {
 	int ret;
 	
 	ret=0;
-#ifdef ATOMIC_USE_LOCK
+#ifdef ATOMIC_OPS_USE_LOCK
 	if ((_atomic_lock=lock_alloc())==0){
 		ret=-1;
 		goto end;
 	}
 	if (lock_init(_atomic_lock)==0){
 		ret=-1;
-		lock_destroy(_atomic_lock);
-		_atomic_lock=0;
+		atomic_ops_destroy();
 		goto end;
 	}
 end:
@@ -62,3 +65,15 @@ end:
 	return ret;
 }
 
+
+
+void destroy_atomic_ops()
+{
+#ifdef ATOMIC_OPS_USE_LOCK
+	if (_atomic_lock!=0){
+		lock_destroy(_atomic_lock);
+		lock_dealloc(_atomic_lock);
+		_atomic_lock=0;
+	}
+#endif
+}

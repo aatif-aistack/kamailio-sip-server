@@ -1,4 +1,6 @@
 /* 
+ * $Id$
+ *
  * allow_trusted related functions
  *
  * Copyright (C) 2003 Juha Heinanen
@@ -30,7 +32,18 @@
 
 #include "../../rpc.h"
 
-extern rpc_export_t trusted_rpc[];
+extern const char* trusted_reload_doc[];
 
+/*
+ * Fifo function to reload trusted table
+ */
+void trusted_reload(rpc_t* rpc, void* ctx);
+
+extern const char* trusted_dump_doc[];
+
+/*
+ * Fifo function to print entries from current hash table
+ */
+void trusted_dump(rpc_t* rpc, void* ctx);
 
 #endif /* _TRUSTED_RPC_H */

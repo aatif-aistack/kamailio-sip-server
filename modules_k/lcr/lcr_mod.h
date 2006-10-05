@@ -31,8 +31,10 @@
 #define LCR_MOD_H
 
 #include <stdio.h>
+#include "../../mi/mi.h"
 
 void print_gws (FILE *reply_file);
-int reload_gws (void);
+int  mi_print_gws (struct mi_node* rpl);
+int  reload_gws (void);
 
 #endif /* LCR_MOD_H */

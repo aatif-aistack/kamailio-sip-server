@@ -26,9 +26,15 @@
 #ifndef _DOMAIN_MI_H_
 #define _DOMAIN_MI_H_
 
+#include "../../mi/mi.h"
+
 #define MI_DOMAIN_RELOAD "domain_reload"
 #define MI_DOMAIN_DUMP "domain_dump"
 
-int init_domain_mi( void );
+
+struct mi_node* mi_domain_reload(struct mi_node *cmd, void *param);
+
+struct mi_node* mi_domain_dump(struct mi_node *cmd, void *param);
+
 
 #endif

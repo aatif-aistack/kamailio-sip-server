@@ -34,23 +34,9 @@ int init_trusted_fifo(void);
 
 
 /*
- * Reload trusted table to new hash table and when done, make new hash table
- * current one.
- */
-int reload_trusted_table(void);
-
-
-/*
  * Register address fifo functions
  */
 int init_address_fifo(void);
-
-
-/*
- * Reload trusted table to new hash table and when done, make new hash table
- * current one.
- */
-int reload_address_table(void);
 
 
 #endif /* FIFO_H */

@@ -12,44 +12,50 @@
     xmlns:my="http://iptel.org/dbschema/mysql"
     xmlns:pg="http://iptel.org/dbschema/postgres"
     xmlns:dt="http://iptel.org/dbschema/dbtext">
-    <name>presentity</name>
-    <version>1</version>
-    
-    <column id="presentity.presid">
-	<name>presid</name>
-	<type>unsigned int</type>
-	<size>10</size>
-	<my:type>INT(10) UNSIGNED AUTO_INCREMENT</my:type>
-	<pg:type>SERIAL</pg:type>
-	<dt:type>int,auto</dt:type>
-    </column>
 	
-    <column id="presentity.uri">
-	<name>uri</name>
-	<type>string</type>
-	<size>&uri_len;</size>
-    </column>
+	<name>presentity</name>
+
+	<!-- related to the version of presence snapshot -->
+	<version>5</version>
     
+	<column id="presentity.pres_id">
+		<name>pres_id</name>
+		<type>string</type>
+		<size>64</size>
+	</column>
+
+	<column id="presentity.uri">
+		<name>uri</name>
+		<type>string</type>
+		<size>&uri_len;</size>
+	</column>
+
 	<column id="presentity.uid">
-	<name>uid</name>
-	<type>string</type>
-	<size>&id_len;</size>
-    </column>
+		<name>uid</name>
+		<type>string</type>
+		<size>&id_len;</size>
+	</column>
 
-    <column>
-	<name>pdomain</name>
-	<type>string</type>
-	<size>128</size>
-    </column>
+	<column>
+		<name>pdomain</name>
+		<type>string</type>
+		<size>128</size>
+	</column>
+	
+	<!-- XCAP parameters has to be stored with presentity (each can
+	have other.	They are stored in serialized form (we don't need
+	to know what is within them). -->
+	<column>
+		<name>xcap_params</name>
+		<type>binary</type>
+	</column>
 
-    <index>
-	<name>presentity_key</name>
-	<colref linkend="presentity.presid"/>
-	<unique/>
-    </index>
+	<!-- indexes/keys -->
 
-    <index>
-	<name>presentity_key2</name>
-	<colref linkend="presentity.uri"/>
-    </index>
+	<index>
+		<name>presentity_key</name>
+		<colref linkend="presentity.pres_id"/>
+		<unique/>
+	</index>
+
 </table>

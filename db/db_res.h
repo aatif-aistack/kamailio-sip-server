@@ -1,7 +1,8 @@
 /* 
  * $Id$ 
  *
- * Copyright (C) 2001-2003 FhG Fokus
+ * Copyright (C) 2001-2003 FhG FOKUS
+ * Copyright (C) 2006-2007 iptelorg GmbH
  *
  * This file is part of ser, a free SIP server.
  *
@@ -25,33 +26,26 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+#ifndef _DB_RES_H
+#define _DB_RES_H  1
 
-#ifndef DB_RES_H
-#define DB_RES_H
+#include "db_gen.h"
+#include "db_cmd.h"
 
-
-#include "db_row.h"
-#include "db_key.h"
-#include "db_val.h"
-
+#ifdef __cplusplus
+extern "C" {
+#endif /* __cplusplus */
 
 typedef struct db_res {
-	struct {
-		db_key_t* names;   /* Column names */
-		db_type_t* types;  /* Column types */
-		int n;             /* Number of columns */
-	} col;
-	struct db_row* rows;       /* Rows */
-	int n;                     /* Number of rows */
-	void* data;                /* Auxiliary data */
+	db_gen_t gen;       /* Generic part of the structure */
+    struct db_cmd* cmd; /* Command that produced the result */
 } db_res_t;
 
+struct db_res* db_res(struct db_cmd* cmd);
+void db_res_free(struct db_res* res);
 
-#define RES_NAMES(re) ((re)->col.names)
-#define RES_TYPES(re) ((re)->col.types)
-#define RES_COL_N(re) ((re)->col.n)
-#define RES_ROWS(re)  ((re)->rows)
-#define RES_ROW_N(re) ((re)->n)
+#ifdef __cplusplus
+}
+#endif /* __cplusplus */
 
-
-#endif /* DB_RES_H */
+#endif /* _DB_RES_H */

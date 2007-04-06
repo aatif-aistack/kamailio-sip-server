@@ -36,13 +36,15 @@
 #include <libxml/parser.h>
 #include <time.h>
 #include "../../str.h"
-#include "../../parser/msg_parser.h"
+#include "../../parser/msg_parser.h" 
+#include "event_list.h"
+
 typedef struct presentity
 {
 	int presid;
 	str user;
 	str domain;
-	int event;
+	ev_t* event;
 	str etag;
 	str* sender;
 	time_t expires;
@@ -51,7 +53,7 @@ typedef struct presentity
 
 /* create new presentity */
 presentity_t* new_presentity( str* domain,str* user,int expires, 
- 		int event, str* etag, str* sender);
+ 		ev_t* event, str* etag, str* sender);
 
 /* update presentity in database */
 int update_presentity(presentity_t* p, str* body, int t_new);

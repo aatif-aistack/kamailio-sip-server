@@ -27,8 +27,8 @@ package OpenSER::Message;
 require Exporter;
 require DynaLoader;
 
-@ISA = qw(Exporter DynaLoader);
-@EXPORT = qw ( t );
+our @ISA = qw(Exporter DynaLoader);
+our @EXPORT = qw ( t );
 bootstrap OpenSER;
 
 sub AUTOLOAD{

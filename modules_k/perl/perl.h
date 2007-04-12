@@ -39,4 +39,7 @@ extern PerlInterpreter *my_perl;
 
 extern struct sl_binds slb;
 
+#define PERLCLASS_MESSAGE	"OpenSER::Message"
+#define PERLCLASS_URI		"OpenSER::URI"
+
 #endif /* PERL_MOD_H */

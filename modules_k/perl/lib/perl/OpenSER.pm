@@ -33,6 +33,7 @@ require DynaLoader;
 
 use OpenSER::Message;
 use OpenSER::Constants;
+use OpenSER::Utils::Debug;
 
 bootstrap OpenSER;
 

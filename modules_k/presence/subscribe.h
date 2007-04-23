@@ -32,13 +32,17 @@
 #include "presence.h"
 #include "../../str.h"
 
-typedef struct subscribtion
+struct ev;
+
+#include "event_list.h"
+
+struct subscription
 {
 	str to_user;
 	str to_domain;
 	str from_user;
 	str from_domain;
-	ev_t* event;
+	struct ev* event;
 	str event_id;
 	str to_tag;
 	str from_tag;
@@ -56,13 +60,13 @@ typedef struct subscribtion
 /* flag to check whether the notify for presence is sent on the callback of
  * the notify for wather info
  */
-}subs_t;
+};
+typedef struct subscription subs_t;
 
 void msg_active_watchers_clean(unsigned int ticks,void *param);
 
 void msg_watchers_clean(unsigned int ticks,void *param);
 
 int handle_subscribe(struct sip_msg*, char*, char*);
-
 
 #endif

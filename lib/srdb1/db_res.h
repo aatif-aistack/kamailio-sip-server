@@ -51,5 +51,9 @@ typedef struct db_res {
 #define RES_LAST_ROW(re)  ((re)->last_row)
 #define RES_NUM_ROWS(re) ((re)->res_rows)
 
+/*
+ * Release memory used by rows in a result structure
+ */
+int free_rows(db_res_t* _r);
 
 #endif /* DB_RES_H */

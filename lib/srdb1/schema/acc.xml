@@ -60,7 +60,7 @@
     <column>
         <name>sip_code</name>
         <type>string</type>
-        <size>3</size>
+        <size>&sip_code_len;</size>
         <default/>
         <description>SIP reply code</description>
     </column>
@@ -68,7 +68,7 @@
     <column>
         <name>sip_reason</name>
         <type>string</type>
-        <size>32</size>
+        <size>&sip_reason_len;</size>
         <default/>
         <description>SIP reply reason</description>
     </column>

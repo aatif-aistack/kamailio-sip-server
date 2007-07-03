@@ -31,7 +31,7 @@
 #include <libxml/parser.h>
 #include "../../dprint.h"
 #include "../../sr_module.h"
-
+#include "pidf.h"
 
 xmlAttrPtr xmlNodeGetAttrByName(xmlNodePtr node, const char *name)
 {
@@ -108,47 +108,3 @@ char *xmlDocGetNodeContentByName(xmlDocPtr doc, const char *name,
 	else
 		return NULL;
 }
-
-int bind_libxml_api(libxml_api_t* api)
-{
-	if (!api)
-	{
-		LOG(L_ERR, "PRESENCE_XML:bind_libxml: Invalid parameter value\n");
-		return -1;
-	}
-	api->xmlDocGetNodeByName = (xmlDocGetNodeByName_t )find_export
-		("xmlDocGetNodeByName", 1, 0);
-	if (api->xmlDocGetNodeByName == 0)
-	{
-		LOG(L_ERR, "PRESENCE_XML:bind_libxml: Can't bind xmlDocGetNodeByName\n");
-		return -1;
-	}
-
-	api->xmlNodeGetNodeByName = (xmlNodeGetNodeByName_t )find_export
-		("xmlNodeGetNodeByName", 1, 0);
-	if (api->xmlNodeGetNodeByName == 0)
-	{
-		LOG(L_ERR, "PRESENCE_XML:bind_libxml: Can't bind xmlNodeGetChildByName \n");
-		return -1;
-	}
-
-	api->xmlNodeGetNodeContentByName= ( xmlNodeGetNodeContentByName_t)find_export
-		("xmlNodeGetNodeContentByName", 1, 0);
-	if (api->xmlNodeGetNodeContentByName == 0)
-	{
-		LOG(L_ERR, "PRESENCE_XML:bind_libxml: Can't bind xmlNodeGetNodeContentByName\n");
-		return -1;
-	}
-	
-	api->xmlNodeGetAttrContentByName= (xmlNodeGetAttrContentByName_t )find_export
-		("xmlNodeGetAttrContentByName", 1, 0);
-	if (api->xmlNodeGetAttrContentByName == 0)
-	{
-		LOG(L_ERR, "PRESENCE_XML:bind_libxml: Can't bind xmlNodeGetAttrContentByName\n");
-		return -1;
-	}
-	
-	return 0;
-
-}	
-

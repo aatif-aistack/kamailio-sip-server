@@ -62,7 +62,7 @@
         <description>From Domain</description>
     </column>
 
-    <column id="event">
+    <column>
         <name>event</name>
         <type>string</type>
         <size>&user_len;</size>
@@ -85,14 +85,14 @@
         <description>TO tag</description>
     </column>
 
-    <column>
+    <column id="from_tag">
         <name>from_tag</name>
         <type>string</type>
         <size>&domain_len;</size>
         <description>From tag</description>
     </column>
 
-    <column>
+    <column id="callid">
         <name>callid</name>
         <type>string</type>
         <size>&domain_len;</size>
@@ -127,7 +127,7 @@
         <description>Record route</description>
     </column>
 
-    <column id="expires">
+    <column>
         <name>expires</name>
         <type>int</type>
         <size>&expires_len;</size>
@@ -172,19 +172,12 @@
     </column>
 
     <index>
-        <name>tt_watchers</name>
+        <name>pctt_watchers</name>
+        <colref linkend="pres_uri"/>
+        <colref linkend="callid"/>
         <colref linkend="to_tag"/>
+        <colref linkend="from_tag"/>
         <unique/>
     </index>
 
-    <index>
-        <name>ue_active_watchers</name>
-        <colref linkend="pres_uri"/>
-        <colref linkend="event"/>
-	</index>
-	
-	<index>
-        <name>exp_active_watchers</name>
-        <colref linkend="expires"/>
-	</index>
 </table>

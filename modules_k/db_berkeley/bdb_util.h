@@ -33,7 +33,7 @@
 
 #include "../../str.h"
 
-int sc_is_database(str *);
+int bdb_is_database(str *);
 
 #endif
 

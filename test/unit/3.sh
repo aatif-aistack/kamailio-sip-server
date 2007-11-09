@@ -1,5 +1,5 @@
 #!/bin/bash
-# creates a database with openserdbctl and deletes it again
+# creates a mysql database with openserdbctl and deletes it again
 
 # Needs a mysql database, the root user password must be given
 # in the file 'dbrootpw'

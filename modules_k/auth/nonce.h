@@ -33,13 +33,13 @@
 /*
  * Length of nonce string in bytes
  */
-#define NONCE_LEN (8+32)
+#define NONCE_LEN (16+32)
 
 
 /*
  * Calculate nonce value
  */
-void calc_nonce(char* _nonce, int _expires, str* _secret);
+void calc_nonce(char* _nonce, int _expires, int _index, str* _secret);
 
 
 /*
@@ -53,11 +53,9 @@ int check_nonce(str* _nonce, str* _secret);
  */
 time_t get_nonce_expires(str* _nonce);
 
-
 /*
  * Check if the nonce is stale
  */
 int is_nonce_stale(str* _nonce);
-
 
 #endif /* NONCE_H */

@@ -21,12 +21,13 @@
 
 # Needs a default openser database setup for mysql
 
-if [ ! -e ../modules/db_mysql/db_mysql.so ] ; then
-	echo "mysql driver not found, not run"
+source include/require
+CFG=2.cfg
+
+if ! (check_openser && check_module "db_mysql" ); then
 	exit 0
 fi ;
 
-CFG=2.cfg
 cp $CFG $CFG.bak
 
 touch dispatcher.list

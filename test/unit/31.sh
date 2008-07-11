@@ -20,15 +20,15 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 source include/require
+source include/database
 
-if ! (check_openser && check_module "db_mysql"); then
+if ! (check_openser && check_module "db_mysql" && check_mysql); then
 	exit 0
 fi ;
 
 CFG=11.cfg
 
 DOMAIN="local"
-MYSQL="mysql openser -u openser --password=openserrw -e"
 
 cp $CFG $CFG.bak
 

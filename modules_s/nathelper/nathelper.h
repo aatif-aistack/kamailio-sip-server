@@ -36,6 +36,10 @@
 /* Parameters from nathelper.c */
 extern struct socket_info* force_socket;
 
+/* Functions from nathelper */
+struct rtpp_node *select_rtpp_node(str, int, int);
+char *send_rtpp_command(struct rtpp_node *, struct iovec *, int);
+
 /* Functions from natping.c */
 int natpinger_init(void);
 int natpinger_child_init(int);

@@ -24,19 +24,9 @@
 #ifndef _APP_LUA_SR_H_
 #define _APP_LUA_SR_H_
 
-#include "../../parser/msg_parser.h"
+#include <lua.h>
 
-int lua_sr_initialized(void);
-int lua_sr_init_mod(void);
-int lua_sr_init_child(void);
-void lua_sr_destroy(void);
-
-int sr_lua_load_script(char *script);
-
-int app_lua_dostring(struct sip_msg *msg, char *script);
-int app_lua_dofile(struct sip_msg *msg, char *script);
-int app_lua_run(struct sip_msg *msg, char *func, char *p1, char *p2,
-		char *p3);
+void lua_sr_core_openlibs(lua_State *L);
 
 #endif
 

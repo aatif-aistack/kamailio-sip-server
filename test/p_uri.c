@@ -1,6 +1,6 @@
 /** uri parser test program. */
 /* compile with:
-    gcc -Wall p_uri.c   -o p_uri -DFAST_LOCK -D__CPU_i386 -DSHM_MEM */
+    gcc -Wall p_uri.c   -o p_uri -DFAST_LOCK -D__CPU_i386 */
 #include <stdio.h>
 #include <stdlib.h> /* exit() */
 #include <string.h>
@@ -10,6 +10,7 @@
 /* ser compat defs */
 #define EXTRA_DEBUG
 #include "../parser/parse_uri.c"
+#include "../dprint.c"
 
 
 int ser_error=0;
@@ -17,7 +18,7 @@ int log_stderr=1;
 int process_no=0;
 struct process_table* pt=0;
 int phone2tel=1;
-volatile int dprint_crit=0;
+/*volatile int dprint_crit=0; */
 int my_pid() {return 0; };
 
 struct cfg_group_core default_core_cfg = {
@@ -68,7 +69,6 @@ struct cfg_group_core default_core_cfg = {
 
 void	*core_cfg = &default_core_cfg;
 
-
 void dprint(char * format, ...)
 {
 	va_list ap;
@@ -79,7 +79,6 @@ void dprint(char * format, ...)
 	fflush(stderr);
 	va_end(ap);
 }
-
 
 
 

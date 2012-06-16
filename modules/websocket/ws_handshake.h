@@ -24,8 +24,11 @@
 #ifndef _WS_HANDSHAKE_H
 #define _WS_HANDSHAKE_H
 
+#include "../../sr_module.h"
 #include "../../parser/msg_parser.h"
 
 int ws_handle_handshake(struct sip_msg *msg);
+struct mi_root *ws_mi_disable(struct mi_root *cmd, void *param);
+struct mi_root *ws_mi_enable(struct mi_root *cmd, void *param);
 
 #endif /* _WS_HANDSHAKE_H */

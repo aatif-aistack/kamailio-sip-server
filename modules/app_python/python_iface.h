@@ -26,6 +26,6 @@
 #include <Python.h>
 
 extern PyMethodDef RouterMethods[];
-void RouterAddProperties(PyObject *);
+int init_modules(void);
 
 #endif

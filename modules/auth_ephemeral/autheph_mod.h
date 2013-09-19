@@ -33,6 +33,12 @@ struct secret
 };
 extern struct secret *secret_list;
 
+typedef enum {
+	AUTHEPH_USERNAME_NON_IETF	= 0,
+	AUTHEPH_USERNAME_IETF		= 1,
+} autheph_username_format_t;
+extern autheph_username_format_t autheph_username_format;
+
 extern auth_api_s_t eph_auth_api;
 
 #endif /* AUTHEPH_MOD_H */

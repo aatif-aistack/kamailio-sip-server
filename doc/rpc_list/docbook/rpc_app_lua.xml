@@ -10,7 +10,7 @@ RPC Exports for app_lua
 
 <section id="app_lua.reload"><title>app_lua.reload</title>
 <para>
-        Reload lua script
+        Documentation missing (app_lua_rpc_reload_doc).
 </para>
 <para>
 </para>
@@ -19,6 +19,14 @@ RPC Exports for app_lua
 <section id="app_lua.list"><title>app_lua.list</title>
 <para>
         list lua scripts
+</para>
+<para>
+</para>
+</section>
+
+<section id="app_lua.api_list"><title>app_lua.api_list</title>
+<para>
+        list kemi exports to lua
 </para>
 <para>
 </para>
